@@ -146,8 +146,8 @@ export default function InquiryForm({ product, open, onClose }) {
                   Permintaan informasi berhasil dibuat dengan kode {result.data?.kode_ref}.
                 </p>
                 <p className="mt-1 text-sm text-emerald-800">
-                  Pesan akan dikirim ke <strong>admin desa</strong>, bukan langsung ke petani.
-                  Lanjutkan ke WhatsApp untuk mengirimkannya.
+                  Pesan akan dikirim ke <strong>admin desa</strong> melalui WhatsApp. Lanjutkan ke
+                  WhatsApp untuk mengirimkannya.
                 </p>
               </div>
             </div>

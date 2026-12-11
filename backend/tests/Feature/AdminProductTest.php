@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Enums\ProductAvailability;
 use App\Models\ActivityLog;
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -50,7 +49,6 @@ class AdminProductTest extends TestCase
                     'aktif',
                     'jumlah_gambar',
                     'kategori' => ['id', 'nama', 'slug'],
-                    'petani' => ['id', 'nama', 'kontak_internal'],
                 ]],
                 'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
@@ -94,12 +92,10 @@ class AdminProductTest extends TestCase
     public function test_admin_can_create_a_product_and_it_is_logged(): void
     {
         $category = Category::factory()->create();
-        $farmer = Farmer::factory()->create();
 
         $response = $this->actingAs($this->admin)->postJson('/api/admin/products', [
             'nama' => 'Pisang Kepok',
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
             'deskripsi' => 'Pisang matang pohon.',
             'satuan' => 'kg',
             'status_ketersediaan' => 'tersedia',
@@ -116,7 +112,6 @@ class AdminProductTest extends TestCase
             'nama' => 'Pisang Kepok',
             'slug' => 'pisang-kepok',
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
         ]);
 
         $this->assertDatabaseHas('activity_logs', [
@@ -133,7 +128,6 @@ class AdminProductTest extends TestCase
         $this->actingAs($this->admin)->postJson('/api/admin/products', [
             'nama' => 'Pisang Kepok',
             'category_id' => Category::factory()->create()->id,
-            'farmer_id' => Farmer::factory()->create()->id,
             'satuan' => 'kg',
         ])
             ->assertCreated()
@@ -145,7 +139,7 @@ class AdminProductTest extends TestCase
         $this->actingAs($this->admin)
             ->postJson('/api/admin/products', [])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['nama', 'category_id', 'farmer_id', 'satuan']);
+            ->assertJsonValidationErrors(['nama', 'category_id', 'satuan']);
     }
 
     public function test_admin_can_update_a_product_and_it_is_logged(): void
@@ -258,7 +252,6 @@ class AdminProductTest extends TestCase
         $this->actingAs($this->admin)->postJson('/api/admin/products', [
             'nama' => 'Jagung Manis',
             'category_id' => Category::factory()->create()->id,
-            'farmer_id' => Farmer::factory()->create()->id,
             'satuan' => 'kg',
         ])->assertCreated();
 

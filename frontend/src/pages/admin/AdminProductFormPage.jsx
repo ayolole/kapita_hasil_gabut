@@ -24,7 +24,6 @@ const emptyForm = {
   nama: '',
   slug: '',
   category_id: '',
-  farmer_id: '',
   satuan: 'kg',
   status_ketersediaan: 'tersedia',
   stok: '0',
@@ -39,7 +38,6 @@ function productToForm(product) {
     nama: product.nama ?? '',
     slug: product.slug ?? '',
     category_id: product.kategori?.id ? String(product.kategori.id) : '',
-    farmer_id: product.petani?.id ? String(product.petani.id) : '',
     satuan: product.satuan ?? 'kg',
     status_ketersediaan: product.status_ketersediaan?.value ?? 'tersedia',
     stok: String(product.stok ?? 0),
@@ -64,10 +62,6 @@ export default function AdminProductFormPage() {
   const initializedFor = useRef(null)
 
   const categories = useApiResource(() => api.get('/api/admin/categories'), [])
-  const farmers = useApiResource(
-    () => api.get('/api/admin/farmers', { params: { per_page: 100 } }),
-    [],
-  )
 
   const productResource = useApiResource(
     () =>
@@ -112,7 +106,6 @@ export default function AdminProductFormPage() {
       nama: form.nama,
       slug: form.slug.trim() === '' ? null : form.slug.trim(),
       category_id: form.category_id === '' ? null : Number(form.category_id),
-      farmer_id: form.farmer_id === '' ? null : Number(form.farmer_id),
       satuan: form.satuan,
       deskripsi: form.deskripsi.trim() === '' ? null : form.deskripsi,
       spesifikasi: form.spesifikasi.trim() === '' ? null : form.spesifikasi,
@@ -277,18 +270,6 @@ export default function AdminProductFormPage() {
             </button>
           </AdminNotice>
         ) : null}
-        {farmers.error ? (
-          <AdminNotice variant="error">
-            Gagal memuat daftar petani. {getErrorMessage(farmers.error)}{' '}
-            <button
-              type="button"
-              onClick={farmers.reload}
-              className="font-semibold underline underline-offset-2"
-            >
-              Coba lagi
-            </button>
-          </AdminNotice>
-        ) : null}
       </div>
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
@@ -352,27 +333,6 @@ export default function AdminProductFormPage() {
                 {(categories.data?.data ?? []).map((category) => (
                   <option key={category.id} value={category.id}>
                     {category.nama}
-                  </option>
-                ))}
-              </select>
-            </FormField>
-
-            <FormField id="farmer_id" label="Petani" required error={errors.farmer_id}>
-              <select
-                id="farmer_id"
-                value={form.farmer_id}
-                onChange={handleChange('farmer_id')}
-                className="field-input"
-                aria-invalid={Boolean(errors.farmer_id)}
-                disabled={farmers.loading}
-              >
-                <option value="">
-                  {farmers.loading ? 'Memuat petani...' : 'Pilih petani'}
-                </option>
-                {(farmers.data?.data ?? []).map((farmer) => (
-                  <option key={farmer.id} value={farmer.id}>
-                    {farmer.nama}
-                    {farmer.kelompok ? ` - ${farmer.kelompok}` : ''}
                   </option>
                 ))}
               </select>

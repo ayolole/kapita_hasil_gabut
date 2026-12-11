@@ -313,7 +313,7 @@ export default function AdminProductsPage() {
               <thead className="bg-stone-50">
                 <tr>
                   <th scope="col" className="admin-th">Hasil Tani</th>
-                  <th scope="col" className="admin-th">Kategori / Petani</th>
+                  <th scope="col" className="admin-th">Kategori</th>
                   <th scope="col" className="admin-th">Ketersediaan</th>
                   <th scope="col" className="admin-th">Status</th>
                   <th scope="col" className="admin-th text-right">Aksi</th>
@@ -350,7 +350,6 @@ export default function AdminProductsPage() {
                         <p className="text-sm text-stone-700">
                           {product.kategori?.nama ?? '-'}
                         </p>
-                        <p className="text-xs text-stone-500">{product.petani?.nama ?? '-'}</p>
                       </td>
                       <td className="admin-td">
                         {isTrashed ? (

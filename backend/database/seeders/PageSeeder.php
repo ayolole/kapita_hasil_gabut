@@ -28,15 +28,6 @@ HTML,
 <p>Melalui profil hasil tani digital ini, potensi tersebut diharapkan lebih mudah dikenal oleh pembeli, pedagang, maupun pengelola kuliner di Lampung dan sekitarnya.</p>
 HTML,
             ],
-            [
-                'slug' => 'cerita-petani',
-                'judul' => 'Cerita dari Petani Banjar Agung',
-                'isi' => <<<'HTML'
-<p>Setiap hasil tani di halaman ini berasal dari kebun warga Desa Banjar Agung. Para petani merawat tanaman sejak pemilihan bibit, perawatan harian, hingga panen dan penyortiran.</p>
-<p>Kisah Pak Slamet, Bu Siti, Pak Wagiman, dan Bu Nurhayati adalah sebagian kecil dari cerita warga yang menjaga tradisi bertani di desa. Halaman ini dibagikan melalui kegiatan desa maupun kemasan hasil tani.</p>
-<p>Dengan menanyakan hasil panen warga, Anda ikut mendukung penghasilan keluarga petani dan keberlanjutan pertanian lokal.</p>
-HTML,
-            ],
         ];
 
         foreach ($pages as $page) {

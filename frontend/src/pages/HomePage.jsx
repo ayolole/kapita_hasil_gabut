@@ -4,7 +4,6 @@ import SafeImage from '../components/SafeImage'
 import {
   EmptyState,
   ErrorState,
-  FarmerGridSkeleton,
   LoadingState,
   ProductGridSkeleton,
 } from '../components/StateBlocks'
@@ -21,11 +20,10 @@ import {
   WhatsAppIcon,
 } from '../components/Icons'
 
-function HeroStats({ products, farmers, categories }) {
+function HeroStats({ products, categories }) {
   const stats = [
     { label: 'Hasil tani', value: products?.meta?.total ?? null },
     { label: 'Kategori', value: categories?.data?.length ?? null },
-    { label: 'Petani', value: farmers?.data?.length ?? null },
   ].filter((stat) => stat.value !== null)
 
   if (stats.length === 0) {
@@ -176,61 +174,6 @@ function LatestProductsSection({ products }) {
   )
 }
 
-function FarmersSection({ farmers }) {
-  const items = farmers.data?.data ?? []
-
-  return (
-    <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 className="text-xl font-bold text-stone-900">Petani Kami</h2>
-      <p className="mt-1 text-sm text-stone-500">
-        Hasil panen dikerjakan langsung oleh warga Desa Banjar Agung.
-      </p>
-
-      <div className="mt-5">
-        {farmers.loading ? (
-          <FarmerGridSkeleton count={4} />
-        ) : farmers.error ? (
-          <ErrorState error={farmers.error} onRetry={farmers.reload} title="Gagal memuat daftar petani" />
-        ) : items.length ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {items.map((farmer) => (
-              <Link
-                key={farmer.id}
-                to={`/petani/${farmer.id}`}
-                className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm"
-              >
-                <SafeImage
-                  src={farmer.foto}
-                  alt={`Foto ${farmer.nama}`}
-                  className="h-16 w-16 rounded-full object-cover ring-2 ring-emerald-100"
-                  fallbackClassName="bg-emerald-100 text-emerald-600"
-                  iconClassName="h-7 w-7"
-                />
-                <p className="mt-3 font-semibold text-stone-900 group-hover:text-emerald-800">
-                  {farmer.nama}
-                </p>
-                {farmer.kelompok ? (
-                  <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">{farmer.kelompok}</p>
-                ) : null}
-                {typeof farmer.jumlah_produk === 'number' ? (
-                  <p className="mt-2 text-xs font-medium text-emerald-700">
-                    {farmer.jumlah_produk} hasil tani
-                  </p>
-                ) : null}
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            title="Profil petani belum tersedia"
-            description="Daftar petani akan tampil di sini setelah dikelola oleh admin desa."
-          />
-        )}
-      </div>
-    </section>
-  )
-}
-
 function VillageProfileSection({ profile }) {
   const { settings } = useSettings()
   const page = profile.data?.data
@@ -321,8 +264,8 @@ function VillageProfileSection({ profile }) {
           <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
             <h3 className="font-bold text-stone-900">Pertanyaan &amp; Informasi</h3>
             <p className="mt-2 text-sm leading-relaxed text-stone-500">
-              Pengunjung tidak bertransaksi langsung dengan petani. Admin desa membantu
-              memberikan informasi ketersediaan dan pengiriman via WhatsApp.
+              Admin desa membantu memberikan informasi ketersediaan dan pengiriman hasil tani
+              melalui WhatsApp.
             </p>
 
             {adminWhatsapp ? (
@@ -379,7 +322,6 @@ export default function HomePage() {
     [],
   )
   const categories = useApiResource(() => api.get('/api/categories'), [])
-  const farmers = useApiResource(() => api.get('/api/farmers'), [])
   const profile = useApiResource(() => api.get('/api/pages/profil-desa'), [])
 
   const namaDesa = settings?.nama_desa ?? 'Desa Banjar Agung'
@@ -422,7 +364,6 @@ export default function HomePage() {
 
             <HeroStats
               products={products.loading ? null : products.data}
-              farmers={farmers.loading ? null : farmers.data}
               categories={categories.loading ? null : categories.data}
             />
           </div>
@@ -434,7 +375,6 @@ export default function HomePage() {
       <VillageProfileSection profile={profile} />
       <CategorySection categories={categories} />
       <LatestProductsSection products={products} />
-      <FarmersSection farmers={farmers} />
     </div>
   )
 }

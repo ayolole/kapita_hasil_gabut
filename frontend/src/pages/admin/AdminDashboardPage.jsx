@@ -14,7 +14,6 @@ import {
   PackageIcon,
   PlusIcon,
   TagIcon,
-  UsersIcon,
   WhatsAppIcon,
 } from '../../components/Icons'
 
@@ -166,13 +165,6 @@ export default function AdminDashboardPage() {
               hint={`${formatJumlah(leads?.bulan_ini ?? 0)} permintaan bulan ini`}
               icon={WhatsAppIcon}
               to="/admin/lead"
-            />
-            <StatCard
-              label="Petani"
-              value={formatJumlah(stats?.petani ?? 0)}
-              hint="Profil petani terdaftar"
-              icon={UsersIcon}
-              to="/admin/petani"
             />
             <StatCard
               label="Kategori"

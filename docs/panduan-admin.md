@@ -19,7 +19,7 @@ Situs ini **tidak menjual** hasil tani. Tidak ada harga dan tidak ada pembayaran
 
 Halaman **Ringkasan** menampilkan:
 
-- Jumlah hasil tani aktif, permintaan baru, petani, kategori, dan total kunjungan.
+- Jumlah hasil tani aktif, permintaan baru, kategori, dan total kunjungan.
 - Peringatan jika ada hasil tani **habis** atau **akan panen**.
 - **Permintaan terbaru** — permintaan informasi yang baru masuk.
 - **Hasil tani terpopuler** — yang paling sering dilihat.
@@ -34,7 +34,7 @@ Menu **Hasil Tani** berisi tabel semua hasil tani.
 ### Menambah hasil tani
 
 1. Tekan **Tambah Hasil Tani**.
-2. Isi kolom wajib: **Nama Hasil Tani**, **Kategori**, **Petani**, dan **Satuan** (mis. `kg`, `ikat`, `buah`).
+2. Isi kolom wajib: **Nama Hasil Tani**, **Kategori**, dan **Satuan** (mis. `kg`, `ikat`, `buah`).
 3. Opsional: deskripsi, spesifikasi, stok, tanggal estimasi panen.
 4. Pilih **Status Ketersediaan**:
    - **Tersedia** — siap dipanen/diambil.
@@ -73,17 +73,7 @@ Menu **Kategori** untuk mengelompokkan hasil tani (mis. Sayur, Buah, Umbi & Pala
 - **Edit** — ubah nama kategori.
 - **Hapus** — hanya bisa jika kategori tidak lagi dipakai hasil tani.
 
-## 5. Petani
-
-Menu **Petani** berisi profil petani desa. Profil ini tampil di halaman publik, tetapi **kontak internal hanya terlihat oleh admin**.
-
-- **Tambah Petani** — isi nama, kelompok tani, lokasi lahan, dan cerita singkat.
-- **Foto Petani** — unggah foto wajah atau aktivitas bertani (JPG/PNG/WEBP, maks. 5 MB).
-- **Kontak Internal** — nomor telepon/WhatsApp petani untuk keperluan admin. Tidak pernah ditampilkan ke pengunjung.
-- Halaman edit juga menampilkan daftar hasil tani milik petani tersebut.
-- Petani yang masih memiliki hasil tani **tidak dapat dihapus**.
-
-## 6. Permintaan informasi
+## 5. Permintaan informasi
 
 Menu **Permintaan Informasi** menampilkan permintaan yang dikirim pengunjung melalui WhatsApp.
 
@@ -95,7 +85,7 @@ Menu **Permintaan Informasi** menampilkan permintaan yang dikirim pengunjung mel
 
 > Status hanya catatan internal. Pemohon tidak menerima notifikasi otomatis; hubungi pemohon melalui WhatsApp secara manual untuk memberi informasi ketersediaan dan pengiriman.
 
-## 7. Pengaturan situs
+## 6. Pengaturan situs
 
 Menu **Pengaturan** mengatur identitas dan kontak desa.
 
@@ -119,19 +109,19 @@ Penanda yang dapat dipakai di template:
 
 Tekan **Simpan Pengaturan** setelah selesai.
 
-## 8. Halaman
+## 7. Halaman
 
-Menu **Halaman** mengelola halaman statis seperti **Profil Desa** atau **Cerita Petani**.
+Menu **Halaman** mengelola halaman statis seperti **Profil Desa** atau **Potensi Pertanian**.
 
 - **Tambah Halaman** — isi judul, slug (opsional), dan isi halaman.
 - **Lihat** — membuka halaman di situs publik.
 - **Edit** / **Hapus** — ubah atau hapus halaman.
 
-## 9. Log aktivitas
+## 8. Log aktivitas
 
 Menu **Log Aktivitas** mencatat setiap **tambah**, **ubah**, dan **hapus** yang dilakukan admin, lengkap dengan waktu, deskripsi, dan pengguna. Gunakan filter untuk menelusuri perubahan tertentu. Log hanya dapat dilihat, tidak dapat diubah.
 
-## 10. Tips dan pertanyaan umum
+## 9. Tips dan pertanyaan umum
 
 **Pengunjung tidak bisa mengirim permintaan?**
 Pastikan **Nomor WhatsApp** di Pengaturan sudah benar dan hasil tani berstatus **Tersedia** atau **Terbatas**.

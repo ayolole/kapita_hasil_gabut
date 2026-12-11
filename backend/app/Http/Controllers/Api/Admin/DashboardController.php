@@ -9,7 +9,6 @@ use App\Http\Resources\Admin\ActivityLogResource;
 use App\Http\Resources\Admin\LeadResource;
 use App\Models\ActivityLog;
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Lead;
 use App\Models\PageView;
 use App\Models\Product;
@@ -35,7 +34,6 @@ class DashboardController extends Controller
                         ->count(),
                 ],
                 'kategori' => Category::query()->count(),
-                'petani' => Farmer::query()->count(),
                 'leads' => [
                     'total' => Lead::query()->count(),
                     'baru' => Lead::query()->where('status', LeadStatus::Baru)->count(),

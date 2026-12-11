@@ -28,10 +28,6 @@ export default function ProductCard({ product }) {
 
         <h3 className="mt-1 line-clamp-2 font-semibold text-stone-900">{product.nama}</h3>
 
-        {product.petani?.nama ? (
-          <p className="mt-1 text-sm text-stone-500">{product.petani.nama}</p>
-        ) : null}
-
         <div className="mt-auto pt-4">
           <p className="text-sm text-stone-500">
             Satuan: <span className="font-medium text-stone-700">{product.satuan}</span>

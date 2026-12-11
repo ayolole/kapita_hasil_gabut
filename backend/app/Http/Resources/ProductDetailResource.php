@@ -22,10 +22,6 @@ class ProductDetailResource extends ProductResource
                 'images',
                 fn () => ProductImageResource::collection($this->images),
             ),
-            'petani' => $this->whenLoaded(
-                'farmer',
-                fn (): FarmerResource => new FarmerResource($this->farmer),
-            ),
         ]);
     }
 }

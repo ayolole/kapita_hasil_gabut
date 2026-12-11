@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Enums\ProductAvailability;
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -26,7 +25,6 @@ class ProductFactory extends Factory
             'nama' => Str::title($nama),
             'slug' => Str::slug($nama),
             'category_id' => Category::factory(),
-            'farmer_id' => Farmer::factory(),
             'deskripsi' => fake()->paragraph(),
             'spesifikasi' => fake()->sentence(),
             'satuan' => fake()->randomElement(['kg', 'ikat', 'buah']),

@@ -3,7 +3,6 @@
 use App\Http\Controllers\Api\Admin\ActivityLogController as AdminActivityLogController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Api\Admin\FarmerController as AdminFarmerController;
 use App\Http\Controllers\Api\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Api\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Api\Admin\ProductAvailabilityController as AdminProductAvailabilityController;
@@ -12,7 +11,6 @@ use App\Http\Controllers\Api\Admin\ProductImageController as AdminProductImageCo
 use App\Http\Controllers\Api\Admin\SiteSettingController as AdminSiteSettingController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
-use App\Http\Controllers\Api\FarmerController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PageController;
 use App\Http\Controllers\Api\PageViewController;
@@ -26,9 +24,6 @@ Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{product:slug}', [ProductController::class, 'show']);
 
 Route::get('/categories', [CategoryController::class, 'index']);
-
-Route::get('/farmers', [FarmerController::class, 'index']);
-Route::get('/farmers/{farmer}', [FarmerController::class, 'show'])->whereNumber('farmer');
 
 Route::get('/pages/{page:slug}', [PageController::class, 'show']);
 
@@ -77,13 +72,6 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function (): void {
         ->whereNumber('category');
     Route::delete('/categories/{category}', [AdminCategoryController::class, 'destroy'])
         ->whereNumber('category');
-
-    Route::get('/farmers', [AdminFarmerController::class, 'index']);
-    Route::post('/farmers', [AdminFarmerController::class, 'store']);
-    Route::get('/farmers/{farmer}', [AdminFarmerController::class, 'show'])->whereNumber('farmer');
-    Route::match(['put', 'patch'], '/farmers/{farmer}', [AdminFarmerController::class, 'update'])
-        ->whereNumber('farmer');
-    Route::delete('/farmers/{farmer}', [AdminFarmerController::class, 'destroy'])->whereNumber('farmer');
 
     Route::get('/leads/export', [AdminLeadController::class, 'export']);
     Route::get('/leads', [AdminLeadController::class, 'index']);

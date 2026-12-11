@@ -21,7 +21,7 @@ class ProductController extends Controller
     public function index(IndexProductRequest $request): AnonymousResourceCollection
     {
         $query = Product::query()
-            ->with(['category', 'farmer', 'images'])
+            ->with(['category', 'images'])
             ->withCount('images');
 
         match ($request->validated('trashed')) {
@@ -50,7 +50,7 @@ class ProductController extends Controller
         $data['aktif'] ??= true;
 
         $product = Product::query()->create($data);
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         $logger->record('tambah', $product, 'Menambahkan produk '.$product->nama.'.');
 
@@ -62,7 +62,7 @@ class ProductController extends Controller
 
     public function show(Product $product): ProductDetailResource
     {
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         return new ProductDetailResource($product);
     }
@@ -90,7 +90,7 @@ class ProductController extends Controller
             );
         }
 
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         return response()->json([
             'message' => 'Produk berhasil diperbarui.',
@@ -113,7 +113,7 @@ class ProductController extends Controller
     {
         $product = Product::withTrashed()->findOrFail($product);
         $product->restore();
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         $logger->record('ubah', $product, 'Memulihkan produk '.$product->nama.'.');
 

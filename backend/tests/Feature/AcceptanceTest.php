@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Lead;
 use App\Models\Product;
 use App\Models\SiteSetting;
@@ -87,13 +86,11 @@ class AcceptanceTest extends TestCase
     {
         $admin = User::factory()->create();
         $category = Category::factory()->create(['nama' => 'Buah']);
-        $farmer = Farmer::factory()->create(['nama' => 'Pak Sukardi']);
 
         $product = $this->actingAs($admin)
             ->postJson('/api/admin/products', [
                 'nama' => 'Pisang Kepok',
                 'category_id' => $category->id,
-                'farmer_id' => $farmer->id,
                 'deskripsi' => 'Pisang matang pohon.',
                 'satuan' => 'kg',
                 'status_ketersediaan' => 'tersedia',
@@ -110,7 +107,6 @@ class AcceptanceTest extends TestCase
             'id' => $product['id'],
             'nama' => 'Pisang Kepok',
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
         ]);
 
         $this->actingAs($admin)
@@ -146,7 +142,6 @@ class AcceptanceTest extends TestCase
             ->postJson('/api/admin/products', [
                 'nama' => 'Produk Tanpa Harga',
                 'category_id' => Category::factory()->create()->id,
-                'farmer_id' => Farmer::factory()->create()->id,
                 'satuan' => 'kg',
                 'harga' => 8000,
             ])
@@ -217,33 +212,5 @@ class AcceptanceTest extends TestCase
             'kebutuhan' => '2 kg untuk acara keluarga',
             'status' => 'baru',
         ]);
-    }
-
-    public function test_internal_contact_is_never_exposed_in_public_api(): void
-    {
-        $farmer = Farmer::factory()->create([
-            'nama' => 'Pak Slamet',
-            'kontak_internal' => '0812-9999-8888',
-        ]);
-
-        Product::factory()->create([
-            'slug' => 'pisang-kepok',
-            'nama' => 'Pisang Kepok',
-            'farmer_id' => $farmer->id,
-        ]);
-
-        $endpoints = [
-            '/api/products',
-            '/api/products/pisang-kepok',
-            '/api/farmers',
-            '/api/farmers/'.$farmer->id,
-        ];
-
-        foreach ($endpoints as $endpoint) {
-            $response = $this->getJson($endpoint)->assertOk();
-
-            $this->assertStringNotContainsString('kontak_internal', $response->getContent(), $endpoint);
-            $this->assertStringNotContainsString('0812-9999-8888', $response->getContent(), $endpoint);
-        }
     }
 }

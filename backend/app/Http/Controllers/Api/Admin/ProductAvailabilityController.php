@@ -25,7 +25,7 @@ class ProductAvailabilityController extends Controller
         }
 
         $product->update($data);
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         $logger->record('ubah', $product, 'Mengubah ketersediaan '.$product->nama.' menjadi '
             .$product->status_ketersediaan->label().'.');

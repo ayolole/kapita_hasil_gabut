@@ -37,10 +37,6 @@ class ProductResource extends JsonResource
                 'category',
                 fn (): CategoryResource => new CategoryResource($this->category),
             ),
-            'petani' => $this->whenLoaded(
-                'farmer',
-                fn (): FarmerSummaryResource => new FarmerSummaryResource($this->farmer),
-            ),
         ];
     }
 }

@@ -97,8 +97,8 @@ export default function HasilTaniPage() {
       <header>
         <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">Profil Hasil Tani</h1>
         <p className="mt-2 max-w-xl text-sm text-stone-500 sm:text-base">
-          Hasil panen dari petani warga Desa Banjar Agung. Tanyakan ketersediaan dan
-          pengirimannya langsung ke admin desa.
+          Hasil panen warga Desa Banjar Agung. Tanyakan ketersediaan dan pengirimannya langsung
+          ke admin desa.
         </p>
       </header>
 

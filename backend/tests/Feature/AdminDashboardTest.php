@@ -6,7 +6,6 @@ use App\Enums\LeadStatus;
 use App\Enums\ProductAvailability;
 use App\Models\ActivityLog;
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Lead;
 use App\Models\PageView;
 use App\Models\Product;
@@ -30,21 +29,17 @@ class AdminDashboardTest extends TestCase
     public function test_admin_can_view_catalog_statistics(): void
     {
         $category = Category::factory()->create();
-        $farmer = Farmer::factory()->create();
 
         $tersedia = Product::factory()->create([
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
             'status_ketersediaan' => ProductAvailability::Tersedia,
         ]);
         Product::factory()->tidakAktif()->create([
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
             'status_ketersediaan' => ProductAvailability::Habis,
         ]);
         $deleted = Product::factory()->create([
             'category_id' => $category->id,
-            'farmer_id' => $farmer->id,
         ]);
         $deleted->delete();
 
@@ -65,7 +60,6 @@ class AdminDashboardTest extends TestCase
             ->assertJsonPath('data.produk.nonaktif', 1)
             ->assertJsonPath('data.produk.habis', 1)
             ->assertJsonPath('data.kategori', 1)
-            ->assertJsonPath('data.petani', 1)
             ->assertJsonPath('data.leads.total', 2)
             ->assertJsonPath('data.leads.baru', 1)
             ->assertJsonPath('data.leads.selesai', 1)

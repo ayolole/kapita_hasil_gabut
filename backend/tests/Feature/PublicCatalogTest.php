@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Enums\ProductAvailability;
 use App\Models\Category;
-use App\Models\Farmer;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\ProductImage;
@@ -37,7 +36,6 @@ class PublicCatalogTest extends TestCase
                     'estimasi_panen',
                     'gambar_utama',
                     'kategori' => ['id', 'nama', 'slug'],
-                    'petani' => ['id', 'nama', 'kelompok', 'foto'],
                 ]],
                 'links',
                 'meta' => ['current_page', 'last_page', 'per_page', 'total'],
@@ -143,18 +141,12 @@ class PublicCatalogTest extends TestCase
             ->assertJsonValidationErrors('per_page');
     }
 
-    public function test_product_detail_returns_images_and_farmer_without_internal_contact(): void
+    public function test_product_detail_returns_images_without_farmer_identity(): void
     {
-        $farmer = Farmer::factory()->create([
-            'nama' => 'Pak Slamet',
-            'kontak_internal' => '0812-9999-8888',
-        ]);
-
         $product = Product::factory()->create([
             'slug' => 'pisang-kepok',
             'nama' => 'Pisang Kepok',
             'deskripsi' => 'Pisang matang pohon.',
-            'farmer_id' => $farmer->id,
         ]);
 
         ProductImage::query()->create([
@@ -169,15 +161,12 @@ class PublicCatalogTest extends TestCase
         $response->assertOk()
             ->assertJsonPath('data.slug', 'pisang-kepok')
             ->assertJsonPath('data.deskripsi', 'Pisang matang pohon.')
-            ->assertJsonPath('data.petani.nama', 'Pak Slamet')
+            ->assertJsonMissingPath('data.petani')
             ->assertJsonCount(1, 'data.gambar')
             ->assertJsonPath(
                 'data.gambar.0.url',
                 Storage::disk('public')->url('products/pisang-kepok-1.jpg'),
             );
-
-        $this->assertStringNotContainsString('kontak_internal', $response->getContent());
-        $this->assertStringNotContainsString('0812-9999-8888', $response->getContent());
     }
 
     public function test_product_detail_returns_not_found_for_inactive_product(): void
@@ -207,42 +196,6 @@ class PublicCatalogTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.slug', 'sayur')
             ->assertJsonPath('data.0.jumlah_produk', 1);
-    }
-
-    public function test_farmers_list_hides_internal_contact(): void
-    {
-        $farmer = Farmer::factory()->create([
-            'nama' => 'Bu Siti',
-            'kontak_internal' => '0812-7777-6666',
-        ]);
-
-        Product::factory()->create(['farmer_id' => $farmer->id]);
-
-        $response = $this->getJson('/api/farmers');
-
-        $response->assertOk()
-            ->assertJsonPath('data.0.nama', 'Bu Siti')
-            ->assertJsonPath('data.0.jumlah_produk', 1);
-
-        $this->assertStringNotContainsString('0812-7777-6666', $response->getContent());
-        $this->assertStringNotContainsString('kontak_internal', $response->getContent());
-    }
-
-    public function test_farmer_detail_lists_active_products_only(): void
-    {
-        $farmer = Farmer::factory()->create(['kontak_internal' => '0812-5555-4444']);
-
-        Product::factory()->create(['farmer_id' => $farmer->id, 'slug' => 'pisang-kepok']);
-        Product::factory()->tidakAktif()->create(['farmer_id' => $farmer->id, 'slug' => 'semangka']);
-
-        $response = $this->getJson('/api/farmers/'.$farmer->id);
-
-        $response->assertOk()
-            ->assertJsonCount(1, 'data.produk')
-            ->assertJsonPath('data.produk.0.slug', 'pisang-kepok')
-            ->assertJsonPath('data.jumlah_produk', 1);
-
-        $this->assertStringNotContainsString('0812-5555-4444', $response->getContent());
     }
 
     public function test_page_can_be_opened_by_slug(): void

@@ -89,8 +89,8 @@ export default function AdminLoginPage() {
             Panel Admin Profil Hasil Tani
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-emerald-100/80">
-            Kelola hasil tani, kategori, petani, permintaan informasi, dan halaman profil desa dalam
-            satu tempat. Dirancang sederhana agar mudah digunakan perangkat desa.
+            Kelola hasil tani, kategori, permintaan informasi, dan halaman profil desa dalam satu
+            tempat. Dirancang sederhana agar mudah digunakan perangkat desa.
           </p>
 
           <ul className="mt-8 space-y-3 text-sm text-emerald-100/90">

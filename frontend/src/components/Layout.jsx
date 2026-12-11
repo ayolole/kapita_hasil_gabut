@@ -20,7 +20,7 @@ const navigation = [
 const footerPages = [
   { label: 'Hasil Tani', to: '/hasil-tani' },
   { label: 'Potensi Pertanian', to: '/halaman/potensi-pertanian' },
-  { label: 'Cerita Petani', to: '/halaman/cerita-petani' },
+  { label: 'Profil Desa', to: '/halaman/profil-desa' },
 ]
 
 function ScrollToTop() {
@@ -249,8 +249,8 @@ export default function Layout() {
               Hubungi Admin Desa
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-emerald-200/80">
-              Warga tidak bertransaksi langsung dengan petani. Admin desa membantu
-              memberikan informasi ketersediaan dan pengiriman hasil tani.
+              Admin desa membantu memberikan informasi ketersediaan dan pengiriman hasil tani
+              melalui WhatsApp.
             </p>
 
             {adminWhatsapp ? (

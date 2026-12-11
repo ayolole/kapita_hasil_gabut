@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'nama',
     'slug',
     'category_id',
-    'farmer_id',
     'deskripsi',
     'spesifikasi',
     'satuan',
@@ -48,14 +47,6 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
-    }
-
-    /**
-     * @return BelongsTo<Farmer, $this>
-     */
-    public function farmer(): BelongsTo
-    {
-        return $this->belongsTo(Farmer::class);
     }
 
     /**

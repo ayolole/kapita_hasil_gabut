@@ -15,7 +15,7 @@ class ProductController extends Controller
     public function index(IndexProductRequest $request): AnonymousResourceCollection
     {
         $products = Product::query()
-            ->with(['category', 'farmer', 'images'])
+            ->with(['category', 'images'])
             ->where('aktif', true);
 
         $this->applyFilters($products, $request);
@@ -30,7 +30,7 @@ class ProductController extends Controller
     {
         abort_unless($product->aktif, 404, 'Produk tidak ditemukan.');
 
-        $product->load(['category', 'farmer', 'images']);
+        $product->load(['category', 'images']);
 
         return new ProductDetailResource($product);
     }

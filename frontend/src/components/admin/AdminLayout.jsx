@@ -19,7 +19,6 @@ import {
   PackageIcon,
   SettingsIcon,
   TagIcon,
-  UsersIcon,
   WhatsAppIcon,
 } from '../Icons'
 
@@ -33,7 +32,6 @@ const navigation = [
     items: [
       { to: '/admin/produk', label: 'Hasil Tani', icon: PackageIcon },
       { to: '/admin/kategori', label: 'Kategori', icon: TagIcon },
-      { to: '/admin/petani', label: 'Petani', icon: UsersIcon },
     ],
   },
   {

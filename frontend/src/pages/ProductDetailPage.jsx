@@ -32,36 +32,6 @@ export function ProductNotFound() {
   )
 }
 
-function FarmerCard({ farmer }) {
-  return (
-    <Link
-      to={`/petani/${farmer.id}`}
-      className="group flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:border-emerald-300"
-    >
-      <SafeImage
-        src={farmer.foto}
-        alt={`Foto ${farmer.nama}`}
-        className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-emerald-100"
-        fallbackClassName="bg-emerald-100 text-emerald-600"
-        iconClassName="h-6 w-6"
-      />
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase">
-          Petani Penanam
-        </p>
-        <p className="truncate font-semibold text-stone-900 group-hover:text-emerald-800">
-          {farmer.nama}
-        </p>
-        {farmer.kelompok ? (
-          <p className="truncate text-xs text-stone-500">{farmer.kelompok}</p>
-        ) : null}
-      </div>
-      <span className="text-sm font-medium text-emerald-700 group-hover:underline">
-        Lihat
-      </span>
-    </Link>
-  )
-}
 
 export default function ProductDetailPage() {
   const { slug } = useParams()
@@ -224,7 +194,7 @@ export default function ProductDetailPage() {
             {bisaPesan ? (
               <p className="mt-3 flex items-start gap-2 text-xs text-stone-500">
                 <AlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                Permintaan Anda dikirim ke admin desa untuk dijawab, bukan langsung ke petani.
+                Permintaan Anda dikirim ke admin desa untuk dijawab melalui WhatsApp.
               </p>
             ) : (
               <p className="mt-3 flex items-start gap-2 text-xs text-stone-500">
@@ -259,13 +229,6 @@ export default function ProductDetailPage() {
               <p className="mt-2.5 leading-relaxed whitespace-pre-line text-sm text-stone-700">
                 {product.spesifikasi}
               </p>
-            </section>
-          ) : null}
-
-          {product.petani ? (
-            <section className="mt-8">
-              <h2 className="mb-3 text-lg font-bold text-stone-900">Ditanam oleh</h2>
-              <FarmerCard farmer={product.petani} />
             </section>
           ) : null}
         </div>

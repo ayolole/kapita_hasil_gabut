@@ -141,7 +141,7 @@ export default function AdminPagesPage() {
     <div>
       <PageHeader
         title="Halaman"
-        description="Kelola halaman statis seperti Potensi Pertanian dan Cerita Petani."
+        description="Kelola halaman statis seperti Profil Desa dan Potensi Pertanian."
         actions={
           <button type="button" onClick={openCreate} className="btn-primary">
             <PlusIcon className="h-4 w-4" />

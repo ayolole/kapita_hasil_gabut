@@ -39,10 +39,6 @@ class ProductResource extends JsonResource
                 'category',
                 fn (): CategoryResource => new CategoryResource($this->category),
             ),
-            'petani' => $this->whenLoaded(
-                'farmer',
-                fn (): FarmerResource => new FarmerResource($this->farmer),
-            ),
             'dibuat_pada' => $this->created_at?->toIso8601String(),
             'diperbarui_pada' => $this->updated_at?->toIso8601String(),
             'dihapus_pada' => $this->deleted_at?->toIso8601String(),

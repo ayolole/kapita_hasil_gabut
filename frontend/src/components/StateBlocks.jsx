@@ -37,22 +37,6 @@ export function ProductGridSkeleton({ count = 8 }) {
   )
 }
 
-export function FarmerGridSkeleton({ count = 4 }) {
-  return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
-      {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="skeleton h-16 w-16 rounded-full" />
-          <div className="mt-4 space-y-2">
-            <div className="skeleton h-4 w-2/3" />
-            <div className="skeleton h-3 w-1/2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 export function ErrorState({
   error,
   onRetry,
